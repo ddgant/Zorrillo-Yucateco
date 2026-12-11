@@ -100,6 +100,8 @@ button, a { font-family: var(--titulos); }
 .tile-estado { border-width: 4px; background: var(--papel); }
 
 /* Mérida crece */
+.satelite { margin: 0 0 26px; }
+.satelite-img { width: 100%; border-radius: 14px; border: var(--borde); display: block; }
 .tarjeta-cuxtal { justify-content: center; background: #F3FBF5; }
 .tarjeta-cuxtal h3 { font-size: 1.8rem; }
 .dato-grande { background: var(--papel); border: var(--borde); border-radius: 18px; padding: 14px 18px; display: flex; flex-direction: column; margin-top: 8px; }

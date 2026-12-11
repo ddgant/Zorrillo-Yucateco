@@ -57,7 +57,14 @@ def modo_ninos() -> html.Div:
         ])),
         seccion("5", "¿Y los demás animales?",
                 grafica("g-n-barras", "frase-barras", "Toca una barra para cambiar de animal."), clase="sec-menta"),
-        seccion("6", "Mérida crece", html.Div(className="rejilla-2", children=[
+        seccion("6", "Mérida crece",
+            html.Figure(className="tarjeta satelite", children=[
+                html.P("Mira desde el cielo cómo creció Mérida en 30 años.", className="frase frase-fija"),
+                html.Img(src="/assets/merida_1990_2020.jpg", alt="Mérida vista desde satélite en 1990 y en 2020: la mancha gris de la ciudad crece sobre el monte verde",
+                         className="satelite-img"),
+                html.Figcaption("Lo gris es ciudad; lo verde, monte. Imágenes satelitales de Google Earth, 1990 y 2020.", className="ayuda fuente"),
+            ]),
+            html.Div(className="rejilla-2", children=[
             html.Div(className="tarjeta", children=[
                 html.P("En unos 20 años, la ciudad creció al doble. Donde había monte, ahora hay casas.", className="frase frase-fija"),
                 dcc.Graph(figure=fg.mancha_urbana(), config=fg.CONFIG, className="grafica"),

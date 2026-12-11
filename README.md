@@ -28,6 +28,7 @@ Tocar un animal, un punto del mapa, un color del pastel, una barra, un municipio
 - **Mancha urbana de Mérida:** 21,103 ha → 42,186 ha (UNAM, 2025).
 - **Contorno de los estados de la península:** Natural Earth, a través del paquete Datamaps (licencia MIT).
 - **Taxonomía del zorrillo:** Mammal Diversity Database.
+- **Mérida desde satélite, 1990 y 2020:** imágenes de Google Earth.
 
 Limpieza (`etl/etl_yucatan.py`): sólo México, sin fósiles, sólo registros identificados hasta especie, sin especies exóticas. El ETL comprueba que no se pierda ningún registro al agrupar.
 
