@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 440" role="img" aria-label="Ilustración: un zorrillo manchado parado de manos">
+  <!-- Ilustración original para el panel. Los zorrillos manchados se paran de manos para avisar antes de rociar. -->
+  <defs>
+    <style>
+      .negro { fill: #1D2346; }
+      .blanco { fill: #FFFFFF; }
+      .raya { fill: none; stroke: #FFFFFF; stroke-linecap: round; }
+    </style>
+  </defs>
+
+  <!-- sombra en el suelo -->
+  <ellipse cx="205" cy="412" rx="120" ry="14" fill="#1D2346" opacity="0.14"/>
+
+  <!-- cola: un penacho grande que cae sobre la espalda -->
+  <path class="negro" d="M246 118 C 300 60, 382 70, 388 150 C 394 214, 352 262, 318 250
+           C 344 226, 352 188, 334 160 C 316 132, 282 128, 262 150 Z"/>
+  <path class="blanco" d="M388 150 C 394 214, 352 262, 318 250 C 338 232, 348 210, 352 188
+           C 366 196, 380 176, 388 150 Z"/>
+  <path d="M300 84 q 10 -8 22 -4 M350 92 q 12 2 18 14 M376 128 q 8 8 6 20" fill="none" stroke="#1D2346" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- patas traseras, arriba en el aire -->
+  <path class="negro" d="M170 112 C 150 92, 132 70, 128 52 C 126 40, 142 34, 150 44 C 160 58, 178 82, 196 100 Z"/>
+  <ellipse class="negro" cx="136" cy="44" rx="18" ry="13" transform="rotate(-30 136 44)"/>
+  <path class="negro" d="M230 104 C 240 84, 250 64, 262 52 C 270 44, 284 50, 280 62 C 274 80, 260 100, 248 116 Z"/>
+  <ellipse class="negro" cx="274" cy="52" rx="17" ry="12" transform="rotate(35 274 52)"/>
+
+  <!-- cuerpo, de cabeza para abajo -->
+  <ellipse class="negro" cx="206" cy="200" rx="70" ry="112"/>
+
+  <!-- rayas rotas y manchas blancas -->
+  <path class="raya" stroke-width="13" d="M178 120 C 168 150, 166 178, 172 206"/>
+  <path class="raya" stroke-width="13" d="M236 120 C 246 150, 248 178, 242 206"/>
+  <path class="raya" stroke-width="11" d="M160 236 C 158 252, 160 266, 166 278"/>
+  <path class="raya" stroke-width="11" d="M254 236 C 256 252, 254 266, 248 278"/>
+  <path class="raya" stroke-width="10" d="M200 132 C 198 146, 198 158, 200 170"/>
+  <circle class="blanco" cx="206" cy="212" r="9"/>
+  <circle class="blanco" cx="186" cy="246" r="7"/>
+  <circle class="blanco" cx="228" cy="248" r="7"/>
+  <circle class="blanco" cx="206" cy="104" r="8"/>
+
+  <!-- patas delanteras, apoyadas en el suelo -->
+  <rect class="negro" x="150" y="320" width="34" height="84" rx="17"/>
+  <rect class="negro" x="228" y="320" width="34" height="84" rx="17"/>
+  <ellipse class="negro" cx="163" cy="404" rx="26" ry="11"/>
+  <ellipse class="negro" cx="249" cy="404" rx="26" ry="11"/>
+
+  <!-- cabeza -->
+  <ellipse class="negro" cx="206" cy="318" rx="62" ry="54"/>
+  <path class="negro" d="M150 290 L 140 248 L 178 274 Z"/>
+  <path class="negro" d="M262 290 L 272 248 L 234 274 Z"/>
+  <path d="M152 282 L 147 262 L 166 274 Z" fill="#F48FB1"/>
+  <path d="M260 282 L 265 262 L 246 274 Z" fill="#F48FB1"/>
+  <!-- mancha blanca de la frente -->
+  <ellipse class="blanco" cx="206" cy="286" rx="11" ry="15"/>
+  <!-- ojos -->
+  <circle class="blanco" cx="182" cy="318" r="15"/>
+  <circle class="blanco" cx="230" cy="318" r="15"/>
+  <circle cx="185" cy="321" r="8" fill="#1D2346"/>
+  <circle cx="227" cy="321" r="8" fill="#1D2346"/>
+  <circle class="blanco" cx="188" cy="317" r="3"/>
+  <circle class="blanco" cx="230" cy="317" r="3"/>
+  <!-- nariz y sonrisa -->
+  <ellipse cx="206" cy="344" rx="10" ry="7" fill="#F48FB1"/>
+  <path d="M194 356 q 12 10 24 0" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+  <!-- mejillas -->
+  <circle cx="160" cy="340" r="8" fill="#F48FB1" opacity="0.55"/>
+  <circle cx="252" cy="340" r="8" fill="#F48FB1" opacity="0.55"/>
+</svg>

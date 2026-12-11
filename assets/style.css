@@ -1,0 +1,139 @@
+/* ¿Ya conoces al zorrillo manchado yucateco?
+   Colores según la guía de colores para el aprendizaje infantil:
+   fondos azul y verde suaves (calma y concentración), amarillo y naranja en lo que hay que tocar
+   (energía), rojo sólo para alertas, y nada de negro: la tinta es azul gris. */
+:root {
+  --cielo: #EEF6FC;
+  --menta: #E6F5EC;
+  --papel: #FFFFFF;
+  --tinta: #243B53;
+  --pizarra: #52606D;
+  --niebla: #CBD2D9;
+  --sol: #FFC83D;
+  --sol-claro: #FFF3CC;
+  --naranja: #FF8A3D;
+  --borde: 2.5px solid var(--tinta);
+  --sombra: 5px 5px 0 rgba(36, 59, 83, .9);
+  --titulos: "Fredoka", system-ui, sans-serif;
+  --texto: "Atkinson Hyperlegible", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--cielo); color: var(--tinta); font-family: var(--texto); font-size: 20px; line-height: 1.45; }
+h1, h2, h3 { font-family: var(--titulos); margin: 0; line-height: 1.1; }
+p { margin: 0; }
+button, a { font-family: var(--titulos); }
+:focus-visible { outline: 4px solid var(--tinta); outline-offset: 3px; box-shadow: 0 0 0 8px var(--sol); }
+
+/* ------------------------------------------------ barra superior */
+.barra { position: sticky; top: 0; z-index: 20; background: var(--papel); border-bottom: var(--borde);
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 10px max(20px, calc((100vw - 1200px) / 2)); }
+.marca { font-family: var(--titulos); font-weight: 700; font-size: 1.15rem; }
+.interruptor { display: inline-flex; background: var(--cielo); border: var(--borde); border-radius: 999px; padding: 3px; }
+.interruptor label { display: inline-flex; align-items: center; padding: 6px 16px; border-radius: 999px; cursor: pointer;
+  font-family: var(--titulos); font-weight: 600; font-size: 1rem; margin: 0 !important; }
+.interruptor input { position: absolute; opacity: 0; pointer-events: none; }
+.interruptor label:has(input:checked) { background: var(--sol); box-shadow: 2px 2px 0 var(--tinta); }
+.interruptor label:has(input:focus-visible) { outline: 3px solid var(--tinta); }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; flex: 1; }
+.chip { background: var(--sol-claro); color: var(--tinta); border: 2px solid var(--tinta); border-radius: 999px; padding: 3px 12px;
+  font-size: .95rem; font-family: var(--titulos); font-weight: 500; cursor: pointer; }
+.chip-fijo { background: var(--tinta); color: var(--papel); cursor: default; }
+.btn-reiniciar { background: var(--naranja); color: var(--papel); border: var(--borde); border-radius: 999px; padding: 6px 16px;
+  font-size: 1rem; font-weight: 600; cursor: pointer; box-shadow: 2px 2px 0 var(--tinta); }
+
+/* ------------------------------------------------ portada */
+.portada { background: var(--sol); border-bottom: var(--borde); display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px;
+  align-items: center; padding: 48px max(24px, calc((100vw - 1200px) / 2)) 40px; }
+.portada h1 { font-size: clamp(2.6rem, 5.6vw, 4.6rem); font-weight: 700; max-width: 13ch; }
+.resalta { background: var(--tinta); color: var(--papel); padding: 0 .2em; border-radius: .25em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.portada-entrada { font-size: 1.35rem; max-width: 30ch; margin: 22px 0 26px; font-weight: 700; }
+.boton-grande { display: inline-block; background: var(--naranja); color: var(--papel); text-decoration: none; font-weight: 700;
+  font-size: 1.4rem; padding: 14px 30px; border-radius: 999px; border: var(--borde); box-shadow: var(--sombra); }
+.portada-zorrillo { position: relative; text-align: center; }
+.svg-zorrillo { width: min(100%, 400px); transform-origin: 50% 92%; animation: balanceo 3.2s ease-in-out infinite; }
+@keyframes balanceo { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+.globo { position: absolute; top: 4%; left: 0; background: var(--papel); border: var(--borde); border-radius: 18px; padding: 8px 14px;
+  font-family: var(--titulos); font-weight: 600; font-size: 1.05rem; box-shadow: 3px 3px 0 var(--tinta); }
+@media (prefers-reduced-motion: reduce) { .svg-zorrillo { animation: none; } html { scroll-behavior: auto; } }
+
+/* ------------------------------------------------ secciones */
+.seccion { padding: 48px max(24px, calc((100vw - 1200px) / 2)); scroll-margin-top: 70px; }
+.sec-menta { background: var(--menta); }
+.sec-cabeza { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
+.sec-num { flex: none; width: 60px; height: 60px; border-radius: 50%; background: var(--sol); border: var(--borde); box-shadow: 3px 3px 0 var(--tinta);
+  display: grid; place-items: center; font-family: var(--titulos); font-weight: 700; font-size: 1.9rem; }
+.seccion h2 { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 700; }
+#elige { scroll-margin-top: 70px; }
+
+.tarjeta { background: var(--papel); border: var(--borde); border-radius: 24px; box-shadow: var(--sombra); padding: 20px; display: flex;
+  flex-direction: column; gap: 12px; min-width: 0; }
+.tarjeta h3 { font-size: 1.35rem; }
+.grafica { flex: none; }
+.frase { background: var(--sol-claro); border-left: 8px solid var(--sol); border-radius: 0 14px 14px 0; padding: 10px 16px;
+  font-family: var(--titulos); font-weight: 600; font-size: 1.35rem; }
+.ayuda { font-size: 1rem; color: var(--pizarra); }
+.ayuda::before { content: "👆 "; }
+.ayuda.fuente::before { content: ""; }
+.rejilla-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+
+/* cartas de animales */
+.cartas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.carta-animal { background: var(--papel); border: var(--borde); border-radius: 22px; box-shadow: 4px 4px 0 var(--tinta); padding: 14px 10px 16px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; color: var(--tinta); transition: transform .12s; }
+.carta-animal:hover { transform: translateY(-3px); }
+.carta-animal.activa { background: var(--sol-claro); outline: 5px solid var(--sol); outline-offset: -2px; }
+.carta-icono { width: 104px; height: 104px; }
+.carta-nombre { font-weight: 600; font-size: 1.12rem; text-align: center; line-height: 1.15; min-height: 2.3em; display: flex; align-items: center; }
+.insignia { color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-size: .85rem; font-weight: 600; text-align: center; }
+
+/* ficha */
+.ficha { display: flex; gap: 28px; align-items: center; background: var(--papel); border: var(--borde); border-radius: 26px; box-shadow: var(--sombra); padding: 24px; }
+.ficha-icono { width: 190px; height: 190px; flex: none; }
+.ficha-datos { flex: 1; }
+.ficha-datos h3 { font-size: 2.3rem; }
+.ficha-cientifico { color: var(--pizarra); margin: 2px 0 14px; }
+.ficha-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.tile { border: var(--borde); border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; font-size: 1rem; background: var(--cielo); }
+.tile-num { font-family: var(--titulos); font-weight: 700; font-size: 2.6rem; line-height: 1; }
+.tile-texto { font-family: var(--titulos); font-weight: 700; font-size: 1.3rem; line-height: 1.15; }
+.tile-estado { border-width: 4px; background: var(--papel); }
+
+/* Mérida crece */
+.tarjeta-cuxtal { justify-content: center; background: #F3FBF5; }
+.tarjeta-cuxtal h3 { font-size: 1.8rem; }
+.dato-grande { background: var(--papel); border: var(--borde); border-radius: 18px; padding: 14px 18px; display: flex; flex-direction: column; margin-top: 8px; }
+.dato-num { font-family: var(--titulos); font-weight: 700; font-size: 3rem; color: #008A17; line-height: 1; }
+
+/* acciones */
+.acciones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.accion { background: var(--papel); border: var(--borde); border-radius: 22px; box-shadow: 4px 4px 0 var(--tinta); padding: 18px; text-align: center; }
+.accion-icono { font-size: 3rem; display: block; margin-bottom: 8px; }
+.accion p { font-family: var(--titulos); font-weight: 500; font-size: 1.15rem; }
+.cierre { font-family: var(--titulos); font-weight: 700; font-size: clamp(1.8rem, 3.6vw, 2.6rem); text-align: center; margin-top: 36px; }
+
+/* ------------------------------------------------ modo maestros (más calmado) */
+.modo-maestros { padding: 32px max(24px, calc((100vw - 1200px) / 2)) 40px; font-size: 17px; }
+.maestros-cabeza h1 { font-size: 2.2rem; }
+.maestros-cabeza > p { color: var(--pizarra); margin: 8px 0 16px; max-width: 70ch; }
+.controles { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 24px; }
+.control { flex: 2; min-width: 300px; }
+.control-chico { flex: 1; min-width: 200px; }
+.control label { font-family: var(--titulos); font-weight: 600; display: block; margin-bottom: 4px; }
+.rejilla-maestros { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.rejilla-maestros .ancho { grid-column: 1 / -1; }
+.modo-maestros .tarjeta { box-shadow: none; border-width: 1.5px; border-radius: 16px; }
+.modo-maestros .tarjeta h3 { font-size: 1.15rem; }
+.modo-maestros .ayuda::before { content: ""; }
+.notas { margin-top: 26px; background: var(--papel); border-radius: 16px; padding: 18px 22px; border: 1.5px solid var(--niebla); }
+.notas h3 { margin-bottom: 8px; }
+.notas p { margin-bottom: 8px; color: var(--pizarra); }
+
+.pie { background: var(--tinta); color: var(--papel); padding: 26px max(24px, calc((100vw - 1200px) / 2)); font-size: .95rem; display: flex; flex-direction: column; gap: 6px; }
+
+@media (max-width: 960px) {
+  .portada, .rejilla-2, .rejilla-maestros { grid-template-columns: 1fr; }
+  .portada-zorrillo { order: -1; max-width: 300px; margin: 0 auto; }
+  .cartas, .acciones, .ficha-tiles { grid-template-columns: 1fr 1fr; }
+  .ficha { flex-direction: column; }
+}
