@@ -96,14 +96,34 @@ def modo_ninos() -> html.Div:
     ])
 
 
+def capitulo_m(num: str, titulo: str, entrada: str, *hijos, tecnico: str) -> html.Section:
+    """Capítulo de la vista de maestros: la misma historia que la de niños, con más detalle técnico."""
+    return html.Section(className="cap-m", children=[
+        html.Div(className="sec-cabeza", children=[html.Span(num, className="sec-num"), html.H2(titulo)]),
+        html.P(entrada, className="cap-m-entrada"),
+        *hijos,
+        html.Div(className="tecnico", children=[html.Span("Dato técnico", className="tecnico-etq"), html.P(tecnico)]),
+    ])
+
+
+def tarjeta_m(titulo: str, gid: str, frase_id: str, ayuda: str, figura=None) -> html.Div:
+    return html.Div(className="tarjeta", children=[
+        html.H3(titulo),
+        html.P(id=frase_id, className="frase frase-m") if frase_id else None,
+        dcc.Graph(id=gid, config=fg.CONFIG, figure=figura or {}, className="grafica"),
+        html.P(ayuda, className="ayuda"),
+    ])
+
+
 def modo_maestros() -> html.Div:
     a = animales()
     opciones = [{"label": n[0].upper() + n[1:], "value": int(s)} for s, n in zip(a["sp_id"], a["nombre"])]
     return html.Div(className="modo modo-maestros", children=[
         html.Div(className="maestros-cabeza", children=[
             html.H1("Vista para maestras y maestros"),
-            html.P("Los mismos datos, con gráficas más completas para explicar en clase. "
-                   "Elige animales y un tipo de lugar; toca un municipio en el mapa de árbol o en el cartograma."),
+            html.P("La misma historia que ven las niñas y los niños, contada con gráficas más completas y los datos técnicos "
+                   "para explicarla en clase. Elige animales y un tipo de lugar; toca un municipio en el mapa de árbol o en el "
+                   "cartograma para filtrar todo."),
             html.Div(className="controles", children=[
                 html.Div(className="control", children=[html.Label("Animales", htmlFor="dd-animales"),
                     dcc.Dropdown(id="dd-animales", options=opciones, value=filtros_iniciales()["animales"], multi=True,
@@ -113,33 +133,69 @@ def modo_maestros() -> html.Div:
                                  value=None, placeholder="Todos")]),
             ]),
         ]),
-        html.Div(className="rejilla-maestros", children=[
-            html.Div(className="tarjeta ancho", children=[html.H3("Gráfico de líneas · registros acumulados por año"),
-                dcc.Graph(id="g-m-lineas", config=fg.CONFIG, className="grafica"),
-                html.P("Cada línea suma los registros de un animal desde 1900. El salto después de 2013 coincide con NaturaLista.", className="ayuda")]),
-            html.Div(className="tarjeta", children=[html.H3("Diagrama de Sankey · quién, dónde y si está protegido"),
-                dcc.Graph(id="g-m-sankey", config=fg.CONFIG, className="grafica"),
-                html.P("Se lee de izquierda a derecha: quién hizo el registro → en qué tipo de lugar → si fue dentro de un área "
-                       "protegida. Lo ancho de cada flujo es el número de registros. Toca un flujo o un bloque para ver qué significa.",
-                       className="ayuda")]),
-            html.Div(className="tarjeta", children=[html.H3("Mapa de árbol · animal y municipio"),
-                dcc.Graph(id="g-m-treemap", config=fg.CONFIG, className="grafica"),
-                html.P("Toca un municipio para filtrar todo el panel.", className="ayuda")]),
-            html.Div(className="tarjeta ancho", children=[html.H3("Diagrama aluvial · época, lugar y animal"),
-                dcc.Graph(id="g-m-aluvial", config=fg.CONFIG, className="grafica"),
-                html.P("Cada color es un animal. Sigue una banda de izquierda a derecha: cuándo lo registraron → en qué lugar → "
-                       "qué animal es. Toca una banda para ver qué significa.", className="ayuda")]),
-            html.Div(className="tarjeta ancho", children=[html.H3("Cartograma · un círculo por municipio"),
-                dcc.Graph(id="g-m-carto", config=fg.CONFIG, className="grafica"),
-                html.P("El tamaño es el número de registros y el color, qué parte fue en ciudad y pueblos. Toca un círculo para filtrar.",
-                       className="ayuda")]),
-        ]),
-        html.Div(className="tarjeta ancho conclusion conclusion-maestros", children=[
-            html.H3("Conclusión para compartir con el grupo"),
-            html.P("Protejamos a los animales que nos heredaron nuestros antepasados mayas. Si los ves, regístralos: así les "
-                   "daremos voz a quienes no la tienen ante el crecimiento de fraccionamientos que los desplaza.", className="conclusion-texto"),
-            html.Img(src="/assets/merida_1990_2020.jpg", alt="Mérida vista desde satélite en 1990 y en 2020", className="satelite-img"),
-            html.P("Mérida en 1990 y en 2020. Imágenes satelitales de Google Earth.", className="ayuda"),
+        capitulo_m("1", "¿Quiénes son y dónde viven?",
+            "Tres de los ocho animales sólo existen en la península de Yucatán. El mapa de árbol muestra en qué municipios se "
+            "registra cada uno.",
+            tarjeta_m("Mapa de árbol · animal y municipio", "g-m-treemap", "frase-m-treemap",
+                      "El área de cada rectángulo es el número de registros. Toca un municipio para filtrar todo el panel."),
+            tecnico="Endémico de la península = especie que el SNIB marca como endémica y que tiene al menos 99 % de sus registros "
+                    "nacionales en Yucatán, Campeche y Quintana Roo. El zorrillo manchado yucateco (Spilogale yucatanensis) fue "
+                    "descrito en 1938 como subespecie y se reconoció como especie en 2021."),
+        capitulo_m("2", "¿Dónde se concentran los registros?",
+            "Cada círculo es un municipio, colocado cerca de su lugar real. Entre más grande, más registros; entre más rojo, "
+            "más registros en ciudad y pueblos.",
+            tarjeta_m("Cartograma · un círculo por municipio", "g-m-carto", "frase-m-carto",
+                      "Toca un círculo para filtrar todo el panel."),
+            tecnico="Cartograma de Dorling: el centro de cada municipio es el promedio de las coordenadas de sus registros y el "
+                    "área del círculo es proporcional al número de registros; los círculos se separan para no encimarse. "
+                    "Tipo de lugar: uso de suelo y vegetación de INEGI, Serie VII, agrupado en ciudad y pueblos, campo y milpas, "
+                    "y monte y selva."),
+        capitulo_m("3", "¿Cuándo y quién los registra?",
+            "Durante casi un siglo hubo muy pocos registros. Después de 2013, cuando llegó NaturaLista, se dispararon.",
+            tarjeta_m("Gráfico de líneas · registros acumulados por año", "g-m-lineas", "frase-m-lineas",
+                      "Cada línea suma los registros de un animal desde 1900."),
+            tarjeta_m("Diagrama aluvial · época, lugar y animal", "g-m-aluvial", None,
+                      "Cada color es un animal. Sigue una banda de izquierda a derecha: cuándo lo registraron → en qué lugar → qué "
+                      "animal es. Toca una banda para ver qué significa."),
+            tecnico="Un registro es una observación con fecha y lugar (ejemplar de museo, observación de especialistas, foto en "
+                    "NaturaLista o cita en literatura). Más registros no significa más animales: el aumento reciente refleja "
+                    "que hay más personas mirando (sesgo de muestreo)."),
+        capitulo_m("4", "¿Están protegidos?",
+            "La mayoría de los registros están fuera de las áreas protegidas, y los tres endémicos no tienen categoría en la "
+            "NOM-059.",
+            tarjeta_m("Diagrama de Sankey · quién, dónde y si está protegido", "g-m-sankey", "frase-m-sankey",
+                      "Se lee de izquierda a derecha: quién hizo el registro → en qué tipo de lugar → si fue dentro de un área "
+                      "protegida. Lo ancho de cada flujo es el número de registros. Toca un flujo o un bloque para ver qué significa."),
+            tecnico="Área protegida: columna anp del SNIB; sólo cuentan los registros que caen dentro (no los marcados «a X km»). "
+                    "Estado: NOM-059-SEMARNAT-2010 y Lista Roja de la UICN tal como vienen en el SNIB. Los tres endémicos aparecen "
+                    "sin categoría en la NOM-059 y como «no evaluada» (NE) en la UICN."),
+        capitulo_m("5", "Mérida crece",
+            "En unos 20 años la mancha urbana de la zona metropolitana de Mérida se duplicó, con más de 300 desarrollos "
+            "inmobiliarios.",
+            html.Div(className="tarjeta", children=[
+                html.H3("Mancha urbana de la zona metropolitana de Mérida"),
+                dcc.Graph(figure=fg.mancha_urbana(), config=fg.CONFIG, className="grafica"),
+                html.P("Área de cada cuadrado proporcional a la superficie: 21,103 ha antes y 42,186 ha hoy.", className="ayuda"),
+            ]),
+            tecnico="Fuente: estudio de la UNAM sobre la expansión urbana de Mérida (UNAM Global, 2025). Una cancha de fútbol de "
+                    "105 × 68 m mide 0.71 ha, así que las 21,083 ha nuevas equivalen a unas 30 mil canchas."),
+        html.Section(className="cap-m", children=[
+            html.Div(className="sec-cabeza", children=[html.Span("6", className="sec-num"), html.H2("Conclusión")]),
+            html.Div(className="tarjeta conclusion conclusion-maestros", children=[
+                html.P("Protejamos a los animales que nos heredaron nuestros antepasados mayas. Si los ves, regístralos: así les "
+                       "daremos voz a quienes no la tienen ante el crecimiento de fraccionamientos que los desplaza.",
+                       className="conclusion-texto"),
+                html.Img(src="/assets/merida_1990_2020.jpg", alt="Mérida vista desde satélite en 1990 y en 2020",
+                         className="satelite-img"),
+                html.P("Mérida en 1990 y en 2020. Imágenes satelitales de Google Earth.", className="ayuda"),
+            ]),
+            html.Div(className="tarjeta preguntas", children=[
+                html.H3("Preguntas para platicar en clase"),
+                html.Ol([html.Li("¿Por qué hay más registros del zorrillo en Mérida que en el resto del estado?"),
+                         html.Li("¿Qué pasaría con estos animales si siguen construyendo sobre el monte?"),
+                         html.Li("¿Por qué crees que nadie ha evaluado a los animales que sólo viven aquí?"),
+                         html.Li("¿Qué podemos hacer como grupo para registrarlos?")]),
+            ]),
         ]),
         html.Div(id="explica", className="explica", style={"display": "none"}, children=[
             html.Div(className="explica-cabeza", children=[html.Span("¿Qué significa?", className="explica-titulo"),
@@ -149,10 +205,8 @@ def modo_maestros() -> html.Div:
         html.Div(className="notas", children=[
             html.H3("Notas para la clase"),
             html.P("Datos: SNIB-CONABIO, base de ejemplares de mamíferos, corte 2026-03-01; registros del estado de Yucatán. "
-                   "Tipo de lugar: uso de suelo y vegetación de INEGI (Serie VII), agrupado en tres grupos. Estado: NOM-059-SEMARNAT-2010 "
-                   "y Lista Roja de la UICN, tal como vienen en el SNIB. Mancha urbana: UNAM (2025)."),
-            html.P("Un registro dice dónde se vio a un animal, no cuántos hay. Más registros en Mérida también significa más "
-                   "personas mirando. En el mapa, las coordenadas están redondeadas a unos 2 km para no publicar sitios exactos."),
+                   "Mancha urbana: UNAM (2025). Imagen satelital: Google Earth."),
+            html.P("En el mapa de la vista de niños, las coordenadas están redondeadas a unos 2 km para no publicar sitios exactos."),
         ]),
     ])
 

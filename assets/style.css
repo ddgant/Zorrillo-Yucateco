@@ -154,3 +154,14 @@ button, a { font-family: var(--titulos); }
 .explica-titulo { font-family: var(--titulos); font-weight: 700; font-size: 1.2rem; }
 .btn-cerrar { background: var(--sol); border: 2px solid var(--tinta); border-radius: 999px; padding: 3px 12px; font-weight: 600; cursor: pointer; }
 #explica-texto { font-size: 1.05rem; }
+
+/* vista de maestros como historia */
+.cap-m { margin-top: 40px; display: flex; flex-direction: column; gap: 18px; }
+.cap-m .sec-cabeza { margin-bottom: 0; }
+.cap-m h2 { font-size: 2rem; }
+.cap-m-entrada { font-size: 1.15rem; max-width: 75ch; }
+.frase-m { font-size: 1.1rem; }
+.tecnico { background: var(--papel); border: 1.5px dashed var(--pizarra); border-radius: 14px; padding: 12px 16px; font-size: .98rem; color: var(--pizarra); }
+.tecnico-etq { display: block; font-family: var(--titulos); font-weight: 700; color: var(--tinta); margin-bottom: 4px; }
+.preguntas ol { margin: 6px 0 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 6px; }
+.modo-maestros .conclusion-maestros { margin-top: 0; }

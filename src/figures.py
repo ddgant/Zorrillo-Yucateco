@@ -233,7 +233,7 @@ def sankey(d: pd.DataFrame) -> go.Figure:
                   hovertemplate="<b>%{label}</b> · %{value} registros<br>%{customdata}<extra></extra>"),
         link=dict(source=src, target=dst, value=val, color=[_rgba(colores[s], 0.35) for s in src], customdata=frases,
                   hovertemplate="%{customdata}<extra></extra>")))
-    fig.update_layout(height=420, font=dict(size=14), margin=dict(l=8, r=8, t=8, b=8))
+    fig.update_layout(height=480, font=dict(size=15), margin=dict(l=8, r=8, t=8, b=8))
     return fig
 
 

@@ -18,7 +18,7 @@ Un interruptor arriba cambia entre dos vistas con los mismos datos y los mismos 
 6. Mérida crece: mancha urbana antes y hoy, y la Reserva Cuxtal.
 7. ¿Qué puedes hacer tú?
 
-**Maestros:** gráfico de líneas, diagrama de Sankey, diagrama aluvial, mapa de árbol y cartograma de Dorling.
+**Maestros:** la misma historia en seis capítulos con más detalle técnico: mapa de árbol, cartograma de Dorling, gráfico de líneas, diagrama aluvial, diagrama de Sankey, un "dato técnico" por capítulo, la conclusión y preguntas para platicar en clase.
 
 Tocar un animal, un punto del mapa, un color del pastel, una barra, un municipio del mapa de árbol o un círculo del cartograma filtra el panel; cada gráfica ignora su propio filtro. En el Sankey y el aluvial, tocar un flujo abre una ventana que explica qué significa. Las dos vistas terminan con una conclusión y la imagen satelital de Mérida en 1990 y 2020.
 

@@ -109,6 +109,8 @@ def registrar(app) -> None:
         Output("dato-cuxtal", "children"),
         Output("g-m-lineas", "figure"), Output("g-m-sankey", "figure"), Output("g-m-aluvial", "figure"),
         Output("g-m-treemap", "figure"), Output("g-m-carto", "figure"),
+        Output("frase-m-treemap", "children"), Output("frase-m-carto", "children"),
+        Output("frase-m-lineas", "children"), Output("frase-m-sankey", "children"),
         Input("filtros", "data"),
     )
     def render(f):
@@ -143,16 +145,18 @@ def registrar(app) -> None:
                 fg.barras_animales(d_barras, a, int(f["animal"])), _frase_barras(a),
                 _dato_cuxtal(animal, hechos),
             )
-            salida_maestros = (sin,) * 5
+            salida_maestros = (sin,) * 9
         else:
             fm = {**f, "modo": "maestros"}
             sel = a[a["sp_id"].isin(f["animales"])]
             d = aplicar_filtros(hechos, fm)
             salida_ninos = (sin,) * 10
+            d_mun = aplicar_filtros(hechos, fm, {"municipio"})
             salida_maestros = (
                 fg.lineas(d, sel), fg.sankey(d), fg.aluvial(d, sel),
-                fg.treemap(aplicar_filtros(hechos, fm, {"municipio"}), sel, f.get("municipio")),
-                fg.cartograma(aplicar_filtros(hechos, fm, {"municipio"}), centros, peninsula, f.get("municipio")),
+                fg.treemap(d_mun, sel, f.get("municipio")),
+                fg.cartograma(d_mun, centros, peninsula, f.get("municipio")),
+                _frase_m_treemap(d_mun), _frase_m_carto(d_mun), _frase_m_lineas(d), _frase_m_sankey(d),
             )
         return (visible if ninos else oculto, oculto if ninos else visible, chips, clases,
                 *salida_ninos, *salida_maestros)
@@ -225,3 +229,38 @@ def _dato_cuxtal(animal, hechos):
         return [html.Span("0", className="dato-num"), html.Span(f"registros {_del(animal['nombre'])} en Mérida")]
     return [html.Span(f"{n} de {int(d['n'].sum())}", className="dato-num"),
             html.Span(f"registros {_del(animal['nombre'])} en Mérida son en la Reserva Cuxtal")]
+
+
+# ------------------------------------------------------------------ frases de la vista de maestros
+def _frase_m_treemap(d) -> str:
+    total = int(d["n"].sum())
+    if total == 0:
+        return "No hay registros con estos filtros."
+    v = d.groupby("municipio")["n"].sum().sort_values(ascending=False)
+    return (f"{total:,} registros de {d['sp_id'].nunique()} animales en {int((v > 0).sum())} municipios. "
+            f"{v.index[0]} concentra {100 * v.iat[0] / total:.0f} %.")
+
+
+def _frase_m_carto(d) -> str:
+    v = d.groupby("municipio")["n"].sum().sort_values(ascending=False)
+    if v.empty or v.iat[0] == 0:
+        return "No hay registros con estos filtros."
+    top = v.index[0]
+    t = d[d["municipio"] == top]
+    return (f"{top} tiene más registros ({int(v.iat[0])}); "
+            f"{100 * t.loc[t['lugar'] == 0, 'n'].sum() / t['n'].sum():.0f} % de ellos fueron en ciudad y pueblos.")
+
+
+def _frase_m_lineas(d) -> str:
+    con = d[d["anio"] > 0]
+    if con.empty:
+        return "Estos registros no tienen año."
+    return f"{100 * con.loc[con['anio'] >= 2013, 'n'].sum() / con['n'].sum():.0f} % de los registros con año son de 2013 en adelante."
+
+
+def _frase_m_sankey(d) -> str:
+    total = d["n"].sum()
+    if total == 0:
+        return "No hay registros con estos filtros."
+    return (f"{100 * d.loc[d['quien'] == 1, 'n'].sum() / total:.0f} % los hicieron vecinos con celular y sólo "
+            f"{100 * d.loc[d['protegida'], 'n'].sum() / total:.0f} % están dentro de un área protegida.")
