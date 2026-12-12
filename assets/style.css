@@ -169,10 +169,12 @@ button, a { font-family: var(--titulos); }
 /* foto real del animal elegido */
 .foto-real { margin-top: 22px; background: var(--papel); border: var(--borde); border-radius: 24px; box-shadow: var(--sombra);
   padding: 18px; display: flex; gap: 22px; align-items: center; }
-.foto-img { width: min(46%, 520px); aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; border: var(--borde); }
+.foto-img { width: min(62%, 720px); aspect-ratio: 3 / 2; object-fit: cover; border-radius: 16px; border: var(--borde); background: var(--cielo); }
 .foto-icono { width: 120px; height: 120px; flex: none; }
 .foto-texto { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
-.foto-titulo { font-family: var(--titulos); font-weight: 700; font-size: 1.6rem; }
+.foto-titulo { font-family: var(--titulos); font-weight: 700; font-size: 1.8rem; line-height: 1.2; }
+.foto-nota { background: var(--sol-claro); border-left: 6px solid var(--sol); border-radius: 0 10px 10px 0; padding: 8px 12px; font-size: 1.05rem; }
+.foto-mas { font-family: var(--titulos); font-weight: 600; color: var(--tinta); font-size: 1rem; }
 .foto-pie { font-size: 1.05rem; color: var(--pizarra); }
 .boton-foto { background: var(--naranja); color: var(--papel); text-decoration: none; font-weight: 700; font-size: 1.1rem;
   padding: 10px 20px; border-radius: 999px; border: var(--borde); box-shadow: 3px 3px 0 var(--tinta); }

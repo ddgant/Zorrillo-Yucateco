@@ -171,26 +171,28 @@ FOTOS = Path(__file__).resolve().parents[1] / "assets" / "fotos"
 
 
 def _foto_real(animal):
-    """Foto real si existe assets/fotos/<icono>.jpg; si no, un lugar listo para ella y el enlace a NaturaLista."""
+    """Foto real del animal: en línea (campo url de creditos.json) o local (assets/fotos/<icono>.jpg)."""
     clave, nombre = animal["icono"], animal["nombre"]
     naturalista = f"https://www.naturalista.mx/taxa/search?q={quote(animal['especie'])}"
-    enlace_mas = html.A("Ver más fotos reales en NaturaLista ↗", href=naturalista, target="_blank", rel="noopener",
-                        className="boton-foto")
     try:
         creditos = json.loads((FOTOS / "creditos.json").read_text(encoding="utf-8")).get(clave, {})
     except (OSError, ValueError):
         creditos = {}
-    if (FOTOS / f"{clave}.jpg").exists():
+    src = creditos.get("url") or (f"/assets/fotos/{clave}.jpg" if (FOTOS / f"{clave}.jpg").exists() else "")
+    titulo = html.P(f"Así se ve un {nombre} de verdad" if not nombre.startswith("ardilla") else f"Así se ve una {nombre} de verdad",
+                    className="foto-titulo")
+    if src:
         credito = " · ".join(x for x in (creditos.get("autor"), creditos.get("licencia")) if x)
-        pie = [f"Foto: {credito}. " if credito else "",
-               html.A("Fuente", href=creditos["enlace"], target="_blank", rel="noopener") if creditos.get("enlace") else ""]
-        return [html.Img(src=f"/assets/fotos/{clave}.jpg", alt=f"Foto real de un {nombre}", className="foto-img"),
-                html.Div(className="foto-texto", children=[html.P(f"¿Cómo se ve un {nombre} de verdad?", className="foto-titulo"),
-                                                           html.P(pie, className="foto-pie"), enlace_mas])]
-    return [html.Img(src=f"/assets/animales/{clave}.svg", alt="", className="foto-icono"),
-            html.Div(className="foto-texto", children=[
-                html.P(f"¿Cómo se ve un {nombre} de verdad?", className="foto-titulo"),
-                html.P("Mira fotos reales que subieron personas de México.", className="foto-pie"), enlace_mas])]
+        pie = []
+        if credito:
+            pie = ["Foto: ", html.A(credito, href=creditos["enlace"], target="_blank", rel="noopener") if creditos.get("enlace") else credito]
+        nota = html.P(creditos["nota"], className="foto-nota") if creditos.get("nota") else None
+        return [html.Img(src=src, alt=f"Foto real de {nombre}", className="foto-img"),
+                html.Div(className="foto-texto", children=[titulo, nota, html.P(pie, className="foto-pie") if pie else None,
+                    html.A("Ver más fotos en NaturaLista ↗", href=naturalista, target="_blank", rel="noopener", className="foto-mas")])]
+    return [html.Div(className="foto-texto", children=[
+        html.P(f"Pronto agregaremos una foto del {nombre}. Mientras, mira las que han subido sus vecinos.", className="foto-titulo"),
+        html.A("Ver las fotos que hay en NaturaLista ↗", href=naturalista, target="_blank", rel="noopener", className="foto-mas")])]
 
 
 # ------------------------------------------------------------------ piezas de texto escritas con los datos

@@ -1,11 +1,59 @@
 {
-  "_instrucciones": "Pon aquí la foto de cada animal como assets/fotos/<clave>.jpg y llena su crédito. Usa sólo fotos con licencia CC (por ejemplo CC BY o CC BY-NC).",
-  "zorrillo": {"autor": "", "licencia": "", "enlace": ""},
-  "conejo": {"autor": "", "licencia": "", "enlace": ""},
-  "raton_tlacuache": {"autor": "", "licencia": "", "enlace": ""},
-  "jaguar": {"autor": "", "licencia": "", "enlace": ""},
-  "mono_arana": {"autor": "", "licencia": "", "enlace": ""},
-  "tigrillo": {"autor": "", "licencia": "", "enlace": ""},
-  "venado": {"autor": "", "licencia": "", "enlace": ""},
-  "ardilla": {"autor": "", "licencia": "", "enlace": ""}
+  "_instrucciones": "Foto de cada animal: en línea (url) o local (assets/fotos/<clave>.jpg). Sólo fotos con licencia libre, con autor, licencia y enlace. 'nota' aclara si la foto es de un pariente cercano.",
+  "zorrillo": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Spilogale_angustifrons_9984981_%28cropped%29.jpg?width=900",
+    "autor": "Tereso Hernández Morales",
+    "licencia": "Wikimedia Commons",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Spilogale_angustifrons_9984981_%28cropped%29.jpg",
+    "nota": "Todavía no hay fotos libres del zorrillo yucateco: ésta es de su pariente, el zorrillo manchado del sur (Oaxaca). Se parecen, aunque el yucateco es más pequeño."
+  },
+  "conejo": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sylvilagus_yucatanicus.jpg?width=900",
+    "autor": "Wikimedia Commons",
+    "licencia": "licencia libre",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Sylvilagus_yucatanicus.jpg",
+    "nota": ""
+  },
+  "raton_tlacuache": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tlacuatzin_canescens.jpg?width=900",
+    "autor": "Tereso Hernández Morales",
+    "licencia": "Wikimedia Commons",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Tlacuatzin_canescens.jpg",
+    "nota": "Ésta es su pariente, el ratón tlacuache gris. Hasta 2018 se pensaba que eran la misma especie."
+  },
+  "jaguar": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/200127875/medium.jpg",
+    "autor": "Charles J. Sharp",
+    "licencia": "CC BY-SA",
+    "enlace": "https://www.naturalista.mx/photos/200127875",
+    "nota": ""
+  },
+  "mono_arana": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Geoffroy%27s_spider_monkey_%28Ateles_geoffroyi_yucatanensis%29_Peten_2.jpg?width=900",
+    "autor": "Charles J. Sharp",
+    "licencia": "Wikimedia Commons",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Geoffroy%27s_spider_monkey_%28Ateles_geoffroyi_yucatanensis%29_Peten_2.jpg",
+    "nota": ""
+  },
+  "tigrillo": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Leopardus_wiedii.jpg?width=900",
+    "autor": "Malene Thyssen",
+    "licencia": "CC BY-SA 2.5",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Leopardus_wiedii.jpg",
+    "nota": ""
+  },
+  "venado": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Odocoileus_virginianus_%28white-tailed_deer%29_5_%288269183547%29.jpg?width=900",
+    "autor": "James St. John",
+    "licencia": "Wikimedia Commons",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Odocoileus_virginianus_%28white-tailed_deer%29_5_%288269183547%29.jpg",
+    "nota": ""
+  },
+  "ardilla": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Yucatan_Squirrel_%28Sciurus_yucatanensis%29_at_Chicanna_Campeche.jpg?width=900",
+    "autor": "Bernard Dupont",
+    "licencia": "CC BY-SA 2.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Yucatan_Squirrel_%28Sciurus_yucatanensis%29_at_Chicanna_Campeche.jpg",
+    "nota": ""
+  }
 }
