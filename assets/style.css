@@ -100,7 +100,7 @@ button, a { font-family: var(--titulos); }
 .tile-estado { border-width: 4px; background: var(--papel); }
 
 /* Mérida crece */
-.satelite { margin: 0 0 26px; }
+.satelite { margin: 18px 0 0; }
 .satelite-img { width: 100%; border-radius: 14px; border: var(--borde); display: block; }
 .tarjeta-cuxtal { justify-content: center; background: #F3FBF5; }
 .tarjeta-cuxtal h3 { font-size: 1.8rem; }
@@ -139,3 +139,18 @@ button, a { font-family: var(--titulos); }
   .cartas, .acciones, .ficha-tiles { grid-template-columns: 1fr 1fr; }
   .ficha { flex-direction: column; }
 }
+
+/* conclusión */
+.conclusion { background: var(--papel); border: var(--borde); border-radius: 26px; box-shadow: var(--sombra); padding: 26px; }
+.conclusion-texto { font-family: var(--titulos); font-weight: 600; font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1.3;
+  border-left: 10px solid var(--sol); padding-left: 18px; }
+.conclusion-maestros { margin-top: 22px; box-shadow: none; border-width: 1.5px; border-radius: 16px; }
+.conclusion-maestros .conclusion-texto { font-size: 1.3rem; margin: 6px 0 14px; }
+
+/* ventana de explicación (Sankey y aluvial) */
+.explica { position: fixed; right: 24px; bottom: 24px; z-index: 30; width: min(420px, calc(100vw - 48px)); background: var(--papel);
+  border: var(--borde); border-radius: 18px; box-shadow: var(--sombra); padding: 16px 18px; }
+.explica-cabeza { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.explica-titulo { font-family: var(--titulos); font-weight: 700; font-size: 1.2rem; }
+.btn-cerrar { background: var(--sol); border: 2px solid var(--tinta); border-radius: 999px; padding: 3px 12px; font-weight: 600; cursor: pointer; }
+#explica-texto { font-size: 1.05rem; }

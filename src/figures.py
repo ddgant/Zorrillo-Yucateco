@@ -166,24 +166,45 @@ def mancha_urbana() -> go.Figure:
 
 # ================================================================ MODO MAESTROS
 def lineas(d: pd.DataFrame, a: pd.DataFrame) -> go.Figure:
-    """Registros acumulados por año de cada animal elegido."""
+    """Registros acumulados por año de cada animal elegido. Leyenda: punto de color + nombre."""
     con = d[d["anio"] >= 1900]
     if con.empty:
-        return vacia(alto=420)
+        return vacia(alto=460)
     anios = np.arange(1900, 2025)
     fig = go.Figure()
+    maximo = 1
     for _, r in a[a["sp_id"].isin(con["sp_id"].unique())].iterrows():
+        nombre = r["nombre"][0].upper() + r["nombre"][1:]
         s = con[con["sp_id"] == r["sp_id"]].groupby("anio")["n"].sum().reindex(anios, fill_value=0).cumsum()
-        fig.add_trace(go.Scatter(x=anios, y=s.values, mode="lines", name=r["nombre"], line=dict(color=r["color"], width=3),
-                                 hovertemplate=f"<b>{r['nombre']}</b><br>%{{x}}: %{{y}} registros acumulados<extra></extra>"))
-        fig.add_annotation(x=2024, y=s.iat[-1], text=f" {r['nombre']}", xanchor="left", showarrow=False,
-                           font=dict(color=r["color"], size=13, family=FUENTE_TITULOS))
+        maximo = max(maximo, int(s.iat[-1]))
+        fig.add_trace(go.Scatter(x=anios, y=s.values, mode="lines", name=nombre, legendgroup=nombre, showlegend=False,
+                                 line=dict(color=r["color"], width=3),
+                                 hovertemplate=f"<b>{nombre}</b><br>%{{x}}: %{{y}} registros acumulados<extra></extra>"))
+        fig.add_trace(go.Scatter(x=[None], y=[None], mode="markers", name=f"{nombre} · {int(s.iat[-1])}", legendgroup=nombre,
+                                 marker=dict(size=14, color=r["color"]), hoverinfo="skip"))
     fig.add_vline(x=2013, line=dict(color=PIZARRA, width=1.5, dash="dot"))
-    fig.add_annotation(x=2013, y=1, yref="paper", text="NaturaLista (2013)", xanchor="right", yanchor="top",
-                       showarrow=False, font=dict(color=PIZARRA, size=12))
-    fig.update_layout(height=420, showlegend=False, margin=dict(l=8, r=150, t=8, b=8))
-    fig.update_yaxes(title=dict(text="registros acumulados", font=dict(size=13, color=PIZARRA)), rangemode="tozero")
+    fig.add_annotation(x=2013, y=1, yref="paper", text="NaturaLista llega (2013)", xanchor="right", yanchor="top",
+                       showarrow=False, font=dict(color=PIZARRA, size=13))
+    fig.update_xaxes(range=[1896, 2027], dtick=20, ticks="outside", ticklen=6, tickcolor="#FFFFFF")
+    fig.update_yaxes(title=dict(text="registros acumulados", font=dict(size=13, color=PIZARRA)),
+                     range=[-maximo * 0.04, maximo * 1.08], ticks="outside", ticklen=8, tickcolor="#FFFFFF")
+    fig.update_layout(height=460, showlegend=True, margin=dict(l=8, r=8, t=8, b=8),
+                      legend=dict(orientation="v", x=1.01, y=1, xanchor="left", font=dict(size=15, family=FUENTE_TITULOS),
+                                  itemsizing="constant", tracegroupgap=6, title=dict(text="Animal · total", font=dict(size=13))))
     return fig
+
+
+SIGNIFICADO = {
+    "Científicos y museos": "Registros de biólogos en el campo y de ejemplares guardados en museos.",
+    "Vecinos con celular": "Fotos que cualquier persona subió a la app NaturaLista.",
+    "Libros y artículos": "Registros que vienen de publicaciones científicas.",
+    "Ciudad y pueblos": "El registro se hizo donde hay casas, calles o pueblos (según INEGI).",
+    "Campo y milpas": "El registro se hizo en cultivos, potreros o terrenos abiertos.",
+    "Monte y selva": "El registro se hizo en selva, monte que vuelve a crecer, manglar o costa.",
+    "Sin dato": "El registro no dice en qué tipo de lugar se hizo.",
+    "Dentro de área protegida": "Dentro de una reserva o parque que la ley protege, como la Reserva Cuxtal.",
+    "Fuera de áreas protegidas": "Fuera de cualquier reserva o parque protegido.",
+}
 
 
 def sankey(d: pd.DataFrame) -> go.Figure:
@@ -198,25 +219,57 @@ def sankey(d: pd.DataFrame) -> go.Figure:
     src = list(a1["quien"]) + list(nq + a2["lugar"])
     dst = list(nq + a1["lugar"]) + list(nq + nl + (~a2["protegida"]).astype(int))
     val = list(a1["n"]) + list(a2["n"])
+    donde = {0: "en ciudad y pueblos", 1: "en campo y milpas", 2: "en monte y selva"}
+    frases = [f"{int(v)} registros hechos por {QUIEN[q].lower()} fueron {donde[l]}." if l in donde else
+              f"{int(v)} registros hechos por {QUIEN[q].lower()} no dicen en qué tipo de lugar se hicieron."
+              for q, l, v in zip(a1["quien"], a1["lugar"], a1["n"])]
+    frases += [(f"De los registros {donde[l]}, " if l in donde else "De los registros sin tipo de lugar, ")
+               + f"{int(v)} están {'dentro de un área protegida' if p else 'fuera de las áreas protegidas'}."
+               for l, p, v in zip(a2["lugar"], a2["protegida"], a2["n"])]
     fig = go.Figure(go.Sankey(
-        arrangement="snap",
-        node=dict(label=nodos, color=colores, pad=18, thickness=22, line=dict(color="#FFFFFF", width=1)),
-        link=dict(source=src, target=dst, value=val, color=[_rgba(colores[s], 0.35) for s in src],
-                  hovertemplate="%{source.label} → %{target.label}: %{value} registros<extra></extra>")))
+        arrangement="fixed",
+        node=dict(label=nodos, color=colores, pad=18, thickness=22, line=dict(color="#FFFFFF", width=1),
+                  customdata=[f"{n}: {SIGNIFICADO[n]}" for n in nodos],
+                  hovertemplate="<b>%{label}</b> · %{value} registros<br>%{customdata}<extra></extra>"),
+        link=dict(source=src, target=dst, value=val, color=[_rgba(colores[s], 0.35) for s in src], customdata=frases,
+                  hovertemplate="%{customdata}<extra></extra>")))
     fig.update_layout(height=420, font=dict(size=14), margin=dict(l=8, r=8, t=8, b=8))
     return fig
 
 
-def aluvial(d: pd.DataFrame, a: pd.DataFrame) -> go.Figure:
-    """Diagrama aluvial: animal → época del registro → tipo de lugar."""
-    if d["n"].sum() == 0:
-        return vacia(alto=440)
+def datos_aluvial(d: pd.DataFrame, a: pd.DataFrame) -> pd.DataFrame:
+    """Filas del diagrama aluvial (una por animal × época × lugar). También se usan para explicar un clic."""
     t = d.copy()
     t["epoca"] = pd.cut(t["anio"], [-10, 0, 1999, 2015, 2100], labels=["Sin año", "Antes de 2000", "2000–2015", "Desde 2016"]).astype(str)
     t["lugar_n"] = t["lugar"].map(LUGARES)
     nombres = a.set_index("sp_id")["nombre"]
     t["animal"] = t["sp_id"].map(nombres)
-    g = t.groupby(["sp_id", "animal", "epoca", "lugar_n"], observed=True)["n"].sum().reset_index()
+    return t.groupby(["sp_id", "animal", "epoca", "lugar_n"], observed=True)["n"].sum().reset_index()
+
+
+def explicar_aluvial(g: pd.DataFrame, filas: list[int]) -> str:
+    s = g.iloc[[i for i in filas if i < len(g)]]
+    if s.empty:
+        return ""
+    total = int(s["n"].sum())
+    partes = []
+    epocas = {"Antes de 2000": "registrados antes de 2000", "2000–2015": "registrados entre 2000 y 2015",
+              "Desde 2016": "registrados desde 2016", "Sin año": "que no tienen año"}
+    for col in ("animal", "epoca", "lugar_n"):
+        valores = s[col].unique()
+        if len(valores) == 1:
+            v = str(valores[0])
+            partes.append({"animal": f"del {v}" if not v.startswith("ardilla") else f"de la {v}",
+                           "epoca": epocas.get(v, v), "lugar_n": f"en {v.lower()}"}[col])
+    return f"Esta banda junta {total} registros " + ", ".join(partes) + "."
+
+
+def aluvial(d: pd.DataFrame, a: pd.DataFrame) -> go.Figure:
+    """Diagrama aluvial: época del registro → tipo de lugar → animal."""
+    if d["n"].sum() == 0:
+        return vacia(alto=460)
+    g = datos_aluvial(d, a)
+    nombres = a.set_index("sp_id")["nombre"]
     orden = [s for s in a["sp_id"] if s in set(g["sp_id"])]
     idx = {s: k for k, s in enumerate(orden)}
     colores = a.set_index("sp_id").loc[orden, "color"].tolist()
@@ -228,7 +281,8 @@ def aluvial(d: pd.DataFrame, a: pd.DataFrame) -> go.Figure:
                     dict(label="Animal", values=g["animal"], categoryorder="array", categoryarray=[nombres[s] for s in orden])],
         counts=g["n"], line=dict(color=g["sp_id"].map(idx), colorscale=escala, shape="hspline"),
         labelfont=dict(family=FUENTE_TITULOS, size=15, color=TINTA), tickfont=dict(size=13, color=TINTA),
-        hoveron="color", hoverinfo="count+probability", arrangement="freeform"))
+        hoveron="color", hovertemplate="%{count} registros (%{probability:.0%} del total)<br>Toca para ver qué significa<extra></extra>",
+        arrangement="freeform"))
     fig.update_layout(height=460, margin=dict(l=130, r=220, t=34, b=10))
     return fig
 
@@ -246,11 +300,12 @@ def treemap(d: pd.DataFrame, a: pd.DataFrame, municipio_sel) -> go.Figure:
         ids.append(nombre); labels.append(nombre); parents.append(""); values.append(int(s["n"].sum())); colors.append(info.loc[sp, "color"])
         for _, r in s.iterrows():
             ids.append(f"{nombre}/{r['municipio']}"); labels.append(r["municipio"]); parents.append(nombre)
-            values.append(int(r["n"])); colors.append(SOL if r["municipio"] == municipio_sel else _rgba(info.loc[sp, "color"], 0.55))
+            values.append(int(r["n"])); colors.append(TINTA if r["municipio"] == municipio_sel else _rgba(info.loc[sp, "color"], 0.55))
     fig = go.Figure(go.Treemap(
         ids=ids, labels=labels, parents=parents, values=values, branchvalues="total", level="",
         marker=dict(colors=colors, line=dict(color="#FFFFFF", width=2)), maxdepth=2,
-        texttemplate="<b>%{label}</b><br>%{value}", textfont=dict(family=FUENTE_TITULOS, size=15),
+        texttemplate="<b>%{label}</b><br>%{value}",
+        textfont=dict(family=FUENTE_TITULOS, size=15, color=["#FFFFFF" if c == TINTA else TINTA for c in colors]),
         hovertemplate="<b>%{label}</b><br>%{value} registros<extra></extra>"))
     fig.update_layout(height=440, margin=dict(l=4, r=4, t=4, b=4), uirevision=f"tm-{municipio_sel}-{len(ids)}")
     return fig

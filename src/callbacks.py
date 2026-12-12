@@ -74,6 +74,30 @@ def registrar(app) -> None:
         return nuevo, nuevo["animales"], nuevo["lugar"]
 
     @app.callback(
+        Output("explica", "style"), Output("explica-texto", "children"),
+        Input("g-m-sankey", "clickData"), Input("g-m-aluvial", "clickData"), Input("btn-cerrar-explica", "n_clicks"),
+        State("filtros", "data"),
+        prevent_initial_call=True,
+    )
+    def explicar(c_sankey, c_aluvial, _cerrar, f):
+        """Al tocar un flujo o un bloque, abre una ventanita con lo que significa."""
+        origen = ctx.triggered_id
+        oculto, visible = {"display": "none"}, {"display": "block"}
+        texto = ""
+        if origen == "g-m-sankey" and c_sankey:
+            pt = c_sankey["points"][0]
+            texto = pt.get("customdata") or ""
+            etiqueta = pt.get("label")
+            if not texto and etiqueta in fg.SIGNIFICADO:  # un bloque (nodo)
+                texto = f"{etiqueta} ({int(pt.get('value') or 0)} registros): {fg.SIGNIFICADO[etiqueta]}"
+        elif origen == "g-m-aluvial" and c_aluvial:
+            filas = [p["pointNumber"] for p in c_aluvial["points"] if p.get("pointNumber") is not None]
+            sel = a[a["sp_id"].isin(f["animales"])]
+            g = fg.datos_aluvial(aplicar_filtros(hechos, {**f, "modo": "maestros"}), sel)
+            texto = fg.explicar_aluvial(g, filas)
+        return (visible, texto) if texto else (oculto, no_update)
+
+    @app.callback(
         Output("contenedor-ninos", "style"), Output("contenedor-maestros", "style"),
         Output("chips", "children"),
         Output({"type": "animal", "sp": ALL}, "className"),

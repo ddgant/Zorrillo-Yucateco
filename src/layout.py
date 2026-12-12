@@ -58,12 +58,6 @@ def modo_ninos() -> html.Div:
         seccion("5", "¿Y los demás animales?",
                 grafica("g-n-barras", "frase-barras", "Toca una barra para cambiar de animal."), clase="sec-menta"),
         seccion("6", "Mérida crece",
-            html.Figure(className="tarjeta satelite", children=[
-                html.P("Mira desde el cielo cómo creció Mérida en 30 años.", className="frase frase-fija"),
-                html.Img(src="/assets/merida_1990_2020.jpg", alt="Mérida vista desde satélite en 1990 y en 2020: la mancha gris de la ciudad crece sobre el monte verde",
-                         className="satelite-img"),
-                html.Figcaption("Lo gris es ciudad; lo verde, monte. Imágenes satelitales de Google Earth, 1990 y 2020.", className="ayuda fuente"),
-            ]),
             html.Div(className="rejilla-2", children=[
             html.Div(className="tarjeta", children=[
                 html.P("En unos 20 años, la ciudad creció al doble. Donde había monte, ahora hay casas.", className="frase frase-fija"),
@@ -77,7 +71,19 @@ def modo_ninos() -> html.Div:
                 html.Div(id="dato-cuxtal", className="dato-grande"),
             ]),
         ])),
-        seccion("7", "¿Qué puedes hacer tú?", html.Div(className="acciones", children=[
+        seccion("7", "Démosles voz", html.Div(className="conclusion", children=[
+            html.P("Protejamos a los animales que nos heredaron nuestros antepasados mayas. Si los ves, regístralos: "
+                   "así les daremos voz a quienes no la tienen ante el crecimiento de fraccionamientos que los desplaza.",
+                   className="conclusion-texto"),
+            html.Figure(className="satelite", children=[
+                html.Img(src="/assets/merida_1990_2020.jpg",
+                         alt="Mérida vista desde satélite en 1990 y en 2020: la mancha gris de la ciudad crece sobre el monte verde",
+                         className="satelite-img"),
+                html.Figcaption("Mérida en 1990 y en 2020. Lo gris es ciudad; lo verde, monte. Imágenes satelitales de Google Earth.",
+                                className="ayuda fuente"),
+            ]),
+        ])),
+        seccion("8", "¿Qué puedes hacer tú?", html.Div(className="acciones", children=[
             html.Div(className="accion", children=[html.Span("📷", className="accion-icono", **{"aria-hidden": "true"}),
                                                    html.P("Si lo ves, tómale foto de lejos y súbela a NaturaLista con un adulto.")]),
             html.Div(className="accion", children=[html.Span("✋", className="accion-icono", **{"aria-hidden": "true"}),
@@ -113,17 +119,32 @@ def modo_maestros() -> html.Div:
                 html.P("Cada línea suma los registros de un animal desde 1900. El salto después de 2013 coincide con NaturaLista.", className="ayuda")]),
             html.Div(className="tarjeta", children=[html.H3("Diagrama de Sankey · quién, dónde y si está protegido"),
                 dcc.Graph(id="g-m-sankey", config=fg.CONFIG, className="grafica"),
-                html.P("El grosor de cada flujo es el número de registros.", className="ayuda")]),
+                html.P("Se lee de izquierda a derecha: quién hizo el registro → en qué tipo de lugar → si fue dentro de un área "
+                       "protegida. Lo ancho de cada flujo es el número de registros. Toca un flujo o un bloque para ver qué significa.",
+                       className="ayuda")]),
             html.Div(className="tarjeta", children=[html.H3("Mapa de árbol · animal y municipio"),
                 dcc.Graph(id="g-m-treemap", config=fg.CONFIG, className="grafica"),
                 html.P("Toca un municipio para filtrar todo el panel.", className="ayuda")]),
             html.Div(className="tarjeta ancho", children=[html.H3("Diagrama aluvial · época, lugar y animal"),
                 dcc.Graph(id="g-m-aluvial", config=fg.CONFIG, className="grafica"),
-                html.P("Sigue un color para ver cuándo y dónde se registró cada animal.", className="ayuda")]),
+                html.P("Cada color es un animal. Sigue una banda de izquierda a derecha: cuándo lo registraron → en qué lugar → "
+                       "qué animal es. Toca una banda para ver qué significa.", className="ayuda")]),
             html.Div(className="tarjeta ancho", children=[html.H3("Cartograma · un círculo por municipio"),
                 dcc.Graph(id="g-m-carto", config=fg.CONFIG, className="grafica"),
                 html.P("El tamaño es el número de registros y el color, qué parte fue en ciudad y pueblos. Toca un círculo para filtrar.",
                        className="ayuda")]),
+        ]),
+        html.Div(className="tarjeta ancho conclusion conclusion-maestros", children=[
+            html.H3("Conclusión para compartir con el grupo"),
+            html.P("Protejamos a los animales que nos heredaron nuestros antepasados mayas. Si los ves, regístralos: así les "
+                   "daremos voz a quienes no la tienen ante el crecimiento de fraccionamientos que los desplaza.", className="conclusion-texto"),
+            html.Img(src="/assets/merida_1990_2020.jpg", alt="Mérida vista desde satélite en 1990 y en 2020", className="satelite-img"),
+            html.P("Mérida en 1990 y en 2020. Imágenes satelitales de Google Earth.", className="ayuda"),
+        ]),
+        html.Div(id="explica", className="explica", style={"display": "none"}, children=[
+            html.Div(className="explica-cabeza", children=[html.Span("¿Qué significa?", className="explica-titulo"),
+                                                            html.Button("Cerrar ×", id="btn-cerrar-explica", n_clicks=0, className="btn-cerrar")]),
+            html.P(id="explica-texto"),
         ]),
         html.Div(className="notas", children=[
             html.H3("Notas para la clase"),

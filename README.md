@@ -2,7 +2,7 @@
 
 Panel interactivo en Plotly Dash que cuenta, para niñas y niños de primaria y secundaria, la historia de un mamífero que sólo vive en la península de Yucatán y cuyo municipio con más registros es Mérida, justo donde la ciudad está creciendo.
 
-**Panel en línea:** _(pega aquí el enlace de Render)_
+**Panel en línea:** https://zorrillo-yucateco.onrender.com
 
 ## Qué muestra
 
@@ -20,7 +20,7 @@ Un interruptor arriba cambia entre dos vistas con los mismos datos y los mismos 
 
 **Maestros:** gráfico de líneas, diagrama de Sankey, diagrama aluvial, mapa de árbol y cartograma de Dorling.
 
-Tocar un animal, un punto del mapa, un color del pastel, una barra, un municipio del mapa de árbol o un círculo del cartograma filtra el panel; cada gráfica ignora su propio filtro.
+Tocar un animal, un punto del mapa, un color del pastel, una barra, un municipio del mapa de árbol o un círculo del cartograma filtra el panel; cada gráfica ignora su propio filtro. En el Sankey y el aluvial, tocar un flujo abre una ventana que explica qué significa. Las dos vistas terminan con una conclusión y la imagen satelital de Mérida en 1990 y 2020.
 
 ## Datos
 
