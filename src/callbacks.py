@@ -1,4 +1,8 @@
 """Interacción: un solo estado de filtros (dcc.Store) que leen el modo niños y el modo maestros."""
+import json
+from pathlib import Path
+from urllib.parse import quote
+
 from dash import ALL, Input, Output, State, ctx, html, no_update
 
 from src import figures as fg
@@ -101,7 +105,7 @@ def registrar(app) -> None:
         Output("contenedor-ninos", "style"), Output("contenedor-maestros", "style"),
         Output("chips", "children"),
         Output({"type": "animal", "sp": ALL}, "className"),
-        Output("ficha", "children"),
+        Output("ficha", "children"), Output("foto-real", "children"),
         Output("g-n-mapa", "figure"), Output("frase-mapa", "children"),
         Output("g-n-pastel", "figure"), Output("frase-pastel", "children"),
         Output("g-n-antes", "figure"), Output("frase-antes", "children"),
@@ -138,7 +142,7 @@ def registrar(app) -> None:
             d_pastel = aplicar_filtros(hechos, fk, {"lugar"})
             d_barras = aplicar_filtros(hechos, fk, {"animal"})
             salida_ninos = (
-                _ficha(animal, hechos),
+                _ficha(animal, hechos), _foto_real(animal),
                 fg.mapa_ninos(d_mapa, peninsula, f.get("municipio")), _frase_mapa(d_mapa, f),
                 fg.pastel_lugar(d_pastel, f.get("lugar")), _frase_pastel(d_pastel),
                 fg.antes_ahora(d), _frase_antes(d),
@@ -150,7 +154,7 @@ def registrar(app) -> None:
             fm = {**f, "modo": "maestros"}
             sel = a[a["sp_id"].isin(f["animales"])]
             d = aplicar_filtros(hechos, fm)
-            salida_ninos = (sin,) * 10
+            salida_ninos = (sin,) * 11
             d_mun = aplicar_filtros(hechos, fm, {"municipio"})
             salida_maestros = (
                 fg.lineas(d, sel), fg.sankey(d), fg.aluvial(d, sel),
@@ -160,6 +164,33 @@ def registrar(app) -> None:
             )
         return (visible if ninos else oculto, oculto if ninos else visible, chips, clases,
                 *salida_ninos, *salida_maestros)
+
+
+# ------------------------------------------------------------------ foto real del animal
+FOTOS = Path(__file__).resolve().parents[1] / "assets" / "fotos"
+
+
+def _foto_real(animal):
+    """Foto real si existe assets/fotos/<icono>.jpg; si no, un lugar listo para ella y el enlace a NaturaLista."""
+    clave, nombre = animal["icono"], animal["nombre"]
+    naturalista = f"https://www.naturalista.mx/taxa/search?q={quote(animal['especie'])}"
+    enlace_mas = html.A("Ver más fotos reales en NaturaLista ↗", href=naturalista, target="_blank", rel="noopener",
+                        className="boton-foto")
+    try:
+        creditos = json.loads((FOTOS / "creditos.json").read_text(encoding="utf-8")).get(clave, {})
+    except (OSError, ValueError):
+        creditos = {}
+    if (FOTOS / f"{clave}.jpg").exists():
+        credito = " · ".join(x for x in (creditos.get("autor"), creditos.get("licencia")) if x)
+        pie = [f"Foto: {credito}. " if credito else "",
+               html.A("Fuente", href=creditos["enlace"], target="_blank", rel="noopener") if creditos.get("enlace") else ""]
+        return [html.Img(src=f"/assets/fotos/{clave}.jpg", alt=f"Foto real de un {nombre}", className="foto-img"),
+                html.Div(className="foto-texto", children=[html.P(f"¿Cómo se ve un {nombre} de verdad?", className="foto-titulo"),
+                                                           html.P(pie, className="foto-pie"), enlace_mas])]
+    return [html.Img(src=f"/assets/animales/{clave}.svg", alt="", className="foto-icono"),
+            html.Div(className="foto-texto", children=[
+                html.P(f"¿Cómo se ve un {nombre} de verdad?", className="foto-titulo"),
+                html.P("Mira fotos reales que subieron personas de México.", className="foto-pie"), enlace_mas])]
 
 
 # ------------------------------------------------------------------ piezas de texto escritas con los datos

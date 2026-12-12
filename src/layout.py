@@ -46,7 +46,7 @@ def modo_ninos() -> html.Div:
             ]),
         ]),
         seccion("1", "Elige un animal", html.Div(className="cartas", children=[boton_animal(r) for r in a.itertuples()]),
-                clase="sec-elige"),
+                html.Div(id="foto-real", className="foto-real"), clase="sec-elige"),
         seccion("2", "Su ficha", html.Div(id="ficha", className="ficha")),
         seccion("3", "¿Dónde lo han visto?",
                 grafica("g-n-mapa", "frase-mapa", "Cada punto es un lugar donde lo vieron. Toca un punto para ver sólo ese municipio."),

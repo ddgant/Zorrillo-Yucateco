@@ -36,6 +36,17 @@ Limpieza (`etl/etl_yucatan.py`): sólo México, sin fósiles, sólo registros id
 
 Basados en la guía de colores para el aprendizaje infantil de CarlosAudaz.com: amarillo y naranja para lo que hay que tocar (energía), azul y verde suaves en los fondos (calma), rojo sólo para alertas y nada de negro. Los colores de datos se validaron para daltonismo y siempre llevan etiqueta.
 
+## Fotos reales de los animales
+
+Debajo de las cartas aparece una foto real del animal elegido. Para ponerla:
+
+1. Busca al animal en [NaturaLista](https://www.naturalista.mx) y abre una observación con buena foto.
+2. Revisa que la licencia sea Creative Commons (CC BY o CC BY-NC); no uses fotos con "todos los derechos reservados".
+3. Guárdala como `assets/fotos/<clave>.jpg` (claves: zorrillo, conejo, raton_tlacuache, jaguar, mono_arana, tigrillo, venado, ardilla).
+4. Llena su autor, licencia y enlace en `assets/fotos/creditos.json`.
+
+Si falta una foto, el panel muestra el dibujo y un botón para ver fotos reales en NaturaLista.
+
 ## Correr en local
 
 ```bash

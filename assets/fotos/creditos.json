@@ -1,0 +1,11 @@
+{
+  "_instrucciones": "Pon aquí la foto de cada animal como assets/fotos/<clave>.jpg y llena su crédito. Usa sólo fotos con licencia CC (por ejemplo CC BY o CC BY-NC).",
+  "zorrillo": {"autor": "", "licencia": "", "enlace": ""},
+  "conejo": {"autor": "", "licencia": "", "enlace": ""},
+  "raton_tlacuache": {"autor": "", "licencia": "", "enlace": ""},
+  "jaguar": {"autor": "", "licencia": "", "enlace": ""},
+  "mono_arana": {"autor": "", "licencia": "", "enlace": ""},
+  "tigrillo": {"autor": "", "licencia": "", "enlace": ""},
+  "venado": {"autor": "", "licencia": "", "enlace": ""},
+  "ardilla": {"autor": "", "licencia": "", "enlace": ""}
+}
